@@ -48,6 +48,50 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:999;ba
 .opt-btn.correct{border-color:var(--g)!important;background:rgba(143,174,94,.08);}
 .opt-btn.wrong{border-color:var(--r)!important;background:rgba(255,49,49,.08);}
 .fb{font-size:.68rem;text-align:center;min-height:18px;line-height:1.5;width:100%;max-width:380px;}
+
+/* альбомный слой: мини-игры целиком в кадре */
+@media (orientation:landscape) and (max-height:560px){
+  html{font-size:13px}
+  .screen{padding:6px 10px!important}
+  .pg-header,.menu-grid,.card,.opts-grid{max-width:min(100%,880px)!important}
+  .menu-grid{grid-template-columns:repeat(4,1fr)!important;gap:5px!important}
+  .mg-card{padding:6px 5px!important;border-radius:8px!important}
+  .mg-icon{font-size:1.05rem!important;margin-bottom:1px!important}
+  .mg-name{font-size:.42rem!important;line-height:1.3!important}
+  .mg-desc{display:none!important}
+  .mg-best{font-size:.45rem!important;margin-top:2px!important}
+  .card{padding:8px!important;border-radius:9px!important}
+  .card-body{font-size:.68rem!important;line-height:1.45!important}
+  .pg-title{font-size:.68rem!important}
+  .opts-grid{grid-template-columns:repeat(2,1fr)!important;gap:5px!important}
+}
+
+/* альбомный слой v2: сетка мини-игр 5 в ряд, подписи классов в одну строку */
+@media (orientation:landscape) and (max-height:560px){
+  #sMenu{overflow:hidden!important;justify-content:flex-start!important}
+  #gameGrid{grid-template-columns:repeat(5,1fr)!important;gap:4px 5px!important;max-width:100%!important}
+  #gameGrid > div[style*="grid-column:1/-1"]{
+    padding:2px 0 1px!important;margin:0!important;border:0!important;
+    font-size:.4rem!important;letter-spacing:1px!important;line-height:1.1!important
+  }
+  #gameGrid .mg-card{padding:4px 3px!important;border-radius:7px!important}
+  #gameGrid .mg-icon{font-size:.95rem!important}
+  #gameGrid .mg-name{font-size:.4rem!important;letter-spacing:0!important}
+  #gameGrid .mg-best{font-size:.42rem!important;margin-top:1px!important}
+  .pg-header{padding-bottom:3px!important}
+}
+
+/* альбомный слой v3: подписи классов скрыты, 10 игр в две строки */
+@media (orientation:landscape) and (max-height:560px){
+  #gameGrid > div[style*="grid-column:1/-1"]{display:none!important}
+  #gameGrid{grid-auto-rows:minmax(0,1fr)!important;align-content:center!important}
+  #sMenu{justify-content:center!important}
+}
+
+/* фикс: заголовки классов в альбоме скрыты (селектор по классу, а не по style) */
+@media (orientation:landscape) and (max-height:560px){
+  #gameGrid > div:not(.mg-card){display:none!important}
+}
 </style>
 <link rel="stylesheet" href="theme-solid.css?v=131">
 </head>
