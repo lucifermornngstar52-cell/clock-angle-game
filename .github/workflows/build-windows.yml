@@ -11,6 +11,8 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout
@@ -33,6 +35,8 @@ jobs:
           cp app/src/main/assets/numbra_trophy.png windows/assets/numbra_trophy.png
           cp app/src/main/assets/qb.js windows/assets/qb.js
           cp app/src/main/assets/acc_profile.js windows/assets/acc_profile.js
+          cp app/src/main/assets/adaptive.css windows/assets/adaptive.css
+          cp app/src/main/assets/adaptive.js windows/assets/adaptive.js
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -55,3 +59,20 @@ jobs:
           name: clock-angle-game-windows
           path: windows/dist/*.exe
           retention-days: 30
+
+      - name: Publish EXE release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          exe=$(ls windows/dist/*.exe | head -1)
+          cp "$exe" Numbra-Setup.exe
+          if gh release view numbra-windows >/dev/null 2>&1; then
+            gh release upload numbra-windows Numbra-Setup.exe --clobber
+            gh release edit numbra-windows --title "Numbra Windows v1.32" --latest
+          else
+            gh release create numbra-windows Numbra-Setup.exe \
+              --title "Numbra Windows v1.32" \
+              --notes "Портативная сборка Numbra для Windows (Electron)." \
+              --latest
+          fi
