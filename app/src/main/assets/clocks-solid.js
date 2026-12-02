@@ -59,11 +59,13 @@
       var id=(ln.id||'').toLowerCase();
       var isHand = sw>=4 || /hr|mn|sec|hour|min|hand/.test(id);
       if(isHand){
-        if(/sec|second/.test(id)) ln.setAttribute('stroke','#a5372e');
-        else if(/hr|hour/.test(id) || sw>=7) ln.setAttribute('stroke','url(#'+g.steel+')');
-        else ln.setAttribute('stroke','#6f685c');
+        // сплошные цвета: градиент на вертикальной линии не отрисовывается
+        if(/sec|second|^g\d*sc$/.test(id)) ln.setAttribute('stroke','#a5372e');
+        else if(/hr|hour/.test(id) || sw>=7) ln.setAttribute('stroke','#2b2620');
+        else ln.setAttribute('stroke','#5c554b');
         ln.removeAttribute('filter');
-        if(sw<3) ln.setAttribute('stroke-width','3');
+        if(sw<4) ln.setAttribute('stroke-width','4');
+        ln.setAttribute('stroke-linecap','round');
       }else{
         ln.setAttribute('stroke','#4a3d30');
         if(sw>2) ln.setAttribute('stroke-width','2');

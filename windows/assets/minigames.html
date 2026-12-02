@@ -200,7 +200,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:999;ba
     </svg>
   </div>
   <div style="font-family:Georgia,serif;font-size:1.8rem;color:#ff00aa;text-align:center;text-shadow:0 0 15px #ff00aa;"><span id="g3ua">0</span>°</div>
-  <input type="range" id="g3sl" min="0" max="360" value="0" oninput="g3Slide()" style="width:100%;max-width:360px;accent-color:var(--c1);height:6px;">
+  <input type="range" id="g3sl" min="0" max="180" value="0" oninput="g3Slide()" style="width:100%;max-width:360px;accent-color:var(--c1);height:6px;">
   <button class="btn btn-g" id="g3cf" onclick="g3Confirm()">&#10003; ПОДТВЕРДИТЬ</button>
   <div class="fb" id="g3fb"></div>
 </div>
@@ -685,8 +685,22 @@ function g4Next(){
   document.getElementById('g4rt').textContent=fmt(t.h%12||12,t.m);
   document.getElementById('g4R').textContent=(g4.round+1)+'/5';document.getElementById('g4S').textContent=g4.score;document.getElementById('g4G').textContent='\u2699'+g4.gears;document.getElementById('g4fb').textContent='';
   const cor=g4Mirror(t.h,t.m);
+  // подпись времени по углам стрелок (как её увидит игрок)
+  function labelOf(d){var m=Math.round(d.md/6)%60;var h=Math.round((d.hd-0.5*m)/30)%12;if(h<0)h+=12;return fmt(h||12,m);}
+  const corLabel=labelOf(cor);
   const opts=[{d:cor,ok:true}];
-  while(opts.length<4)opts.push({d:{md:Math.random()*360,hd:Math.random()*360},ok:false});
+  var guard=0;
+  while(opts.length<4 && guard++<200){
+    // правдоподобные варианты: сдвиг на 5-90 минут от верного зеркала
+    var off=[5,10,15,20,25,30,40,45,50,60,75,90][Math.floor(Math.random()*12)]*(Math.random()<.5?-1:1);
+    var mm=((Math.round(t.m)+off)%60+60)%60;
+    var hh=((t.h+Math.floor((Math.round(t.m)+off)/60))%12+12)%12;
+    var d=g4Mirror(hh||12,mm);
+    var lb=labelOf(d);
+    if(lb===corLabel) continue;
+    if(opts.some(function(o){return labelOf(o.d)===lb;})) continue;
+    opts.push({d:d,ok:false});
+  }
   opts.sort(()=>Math.random()-.5);g4.ci=opts.findIndex(o=>o.ok);
   const c=document.getElementById('g4opts');c.innerHTML='';
   opts.forEach((o,i)=>{
