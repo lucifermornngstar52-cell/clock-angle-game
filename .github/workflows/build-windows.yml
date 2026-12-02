@@ -69,10 +69,10 @@ jobs:
           cp "$exe" Numbra-Setup.exe
           if gh release view numbra-windows >/dev/null 2>&1; then
             gh release upload numbra-windows Numbra-Setup.exe --clobber
-            gh release edit numbra-windows --title "Numbra Windows v1.34" --latest
+            gh release edit numbra-windows --title "Numbra Windows v1.35" --latest
           else
             gh release create numbra-windows Numbra-Setup.exe \
-              --title "Numbra Windows v1.34" \
+              --title "Numbra Windows v1.35" \
               --notes "Портативная сборка Numbra для Windows (Electron)." \
               --latest
           fi

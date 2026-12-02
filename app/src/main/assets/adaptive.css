@@ -243,3 +243,16 @@ canvas { max-width: 100%; max-height: 100%; }
   /* ── HUD в играх — читаемый на большом экране ── */
   #ent-hud, #wof-hud, #vl-hud { font-size: .8rem !important; padding: 1vh 1.4vw !important; }
 }
+
+/* ═══ ЗАЩИТА: скрытые экраны всегда скрыты ═══
+   Мои правила display:...!important с id-селектором перебивали .hidden,
+   из-за чего на ПК все экраны показывались одновременно. */
+.screen.hidden,
+#main-menu.hidden, #game-menu.hidden,
+#sEnt-menu.hidden, #sPole-menu.hidden, #sMaze-menu.hidden,
+#vl-menu.hidden, #hk-menu.hidden,
+#game-screen.hidden, #intro-screen.hidden, #sAuth.hidden,
+#sLB.hidden, #sShop.hidden, #sTournament.hidden,
+#result-screen.hidden, #win-screen.hidden, #gameover-screen.hidden {
+  display: none !important;
+}
