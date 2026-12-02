@@ -155,3 +155,91 @@ canvas { max-width: 100%; max-height: 100%; }
   }
   .screen > .card { max-width: min(94vw, 760px) !important; }
 }
+
+/* ═══════════ ПОЛНОЭКРАННЫЕ МЕНЮ НА ДЕСКТОПЕ ═══════════
+   Раньше контент стоял узкой колонкой по центру (max-width: 560px).
+   Теперь меню занимает весь экран, кнопки крупные и разложены по площади. */
+@media (orientation: landscape) and (min-height: 561px) {
+
+  /* ── Главное меню: логотип и CTA слева, разделы справа ── */
+  #main-menu {
+    display: grid !important;
+    grid-template-columns: minmax(300px, 26vw) 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "head sections" "left sections";
+    gap: 1.2vh 2.6vw;
+    align-content: start;
+    padding: 3vh 3vw !important;
+  }
+  #main-menu .mm-head { grid-area: head; text-align: left; margin: 0; }
+  #main-menu .mm-head .mtitle { font-size: clamp(1.6rem, 2.6vw, 2.9rem); }
+  #main-menu .mm-head .msub { font-size: .75rem; }
+  #main-menu .mm-left { grid-area: left; align-items: stretch; gap: 1.8vh; max-width: none; margin: 0; }
+  #main-menu .mm-left .cta { font-size: 1.5rem; padding: 2.6vh 2vw; }
+  #main-menu .mm-coins { font-size: 1rem; padding: 1.2vh 1vw; }
+  #main-menu .mm-sections {
+    grid-area: sections;
+    max-width: none; margin: 0;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 2vh 2vw;
+    align-content: start;
+  }
+  #main-menu .sec-title { font-size: .8rem; margin-bottom: 1vh; }
+  #main-menu .sec-grid { grid-template-columns: 1fr 1fr; gap: 1.2vh 1.2vw; }
+  #main-menu .menu-card { padding: 2vh 1.4vw; font-size: 1.05rem; border-radius: 12px; }
+  #main-menu .menu-card .ico { font-size: 1.6rem; }
+  #main-menu .menu-card small { font-size: .82rem; }
+
+  /* ── Выбор игры: три колонки на всю ширину ── */
+  #game-menu { padding: 3vh 3vw !important; display: flex !important; flex-direction: column; }
+  #game-menu .mm-head { margin-bottom: 1.8vh; }
+  #game-menu .mm-head .mtitle { font-size: clamp(1.4rem, 2.2vw, 2.4rem); }
+  #game-menu .mm-sections.wide {
+    max-width: none; width: 100%;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2vh 2vw;
+    align-items: start;
+  }
+  #game-menu .menu-section { display: flex; flex-direction: column; }
+  #game-menu .sec-title { font-size: .8rem; margin-bottom: 1vh; }
+  #game-menu .sec-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 1.2vh !important; }
+  #game-menu .menu-card { padding: 2vh 1.4vw; font-size: 1.05rem; }
+  #game-menu .menu-card .ico { font-size: 1.5rem; }
+  #game-menu .menu-card small { font-size: .82rem; }
+  #game-menu .back-btn { grid-column: 1 / -1; margin-top: 1vh; font-size: 1rem; padding: 1.6vh; }
+
+  /* ── Меню отдельных игр: кнопки в ряд по всей ширине ── */
+  #sEnt-menu, #sPole-menu, #sMaze-menu, #vl-menu, #hk-menu {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    gap: 1.8vh 2.4vw;
+    padding: 2vh 3vw !important;
+  }
+  #sEnt-menu .gmenu-title, #sPole-menu .gmenu-title, #sMaze-menu .gmenu-title,
+  #vl-menu .gmenu-title, #hk-menu .gmenu-title,
+  #sEnt-menu .gmenu-sub, #sPole-menu .gmenu-sub, #sMaze-menu .gmenu-sub,
+  #vl-menu .gmenu-sub, #hk-menu .gmenu-sub {
+    flex: 0 0 100%;
+    text-align: center;
+  }
+  #sEnt-menu .gmenu-title, #sPole-menu .gmenu-title, #sMaze-menu .gmenu-title,
+  #vl-menu .gmenu-title, #hk-menu .gmenu-title { font-size: 1.6rem; }
+  #sEnt-menu .btn, #sPole-menu .btn, #sMaze-menu .btn, #vl-menu .btn, #hk-menu .btn {
+    flex: 0 1 min(30vw, 360px);
+    font-size: 1rem;
+    padding: 2.2vh 1vw;
+  }
+
+  /* ── Крупные кнопки в остальных меню ── */
+  .btn { padding: 1.5vh 0; font-size: .95rem; }
+  .gmenu-title { font-size: 1.5rem; }
+  .gmenu-sub { font-size: .8rem; }
+
+  /* ── HUD в играх — читаемый на большом экране ── */
+  #ent-hud, #wof-hud, #vl-hud { font-size: .8rem !important; padding: 1vh 1.4vw !important; }
+}
