@@ -407,22 +407,22 @@
 </div>
 
 <!-- SHOP SCREEN -->
-<div class="screen hidden" id="sShop" style="overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px;padding-bottom:40px;">
-  <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
-    <button onclick="showS('main-menu')" style="background:none;border:none;color:#7d7264;font-size:1rem;cursor:pointer;">←</button>
-    <div style="font-family:Georgia,serif;font-size:1rem;color:#6f93a8;">МАГАЗИН</div>
-    <div style="margin-left:auto;font-size:.8rem;color:#d9b44a;" id="shopCoins">0 монет</div>
+<div class="screen hidden" id="sShop">
+  <div class="pg-head">
+    <button class="pg-back" onclick="showS('main-menu')">←</button>
+    <div class="pg-title">Магазин</div>
+    <div class="pg-chip" id="shopCoins">0 монет</div>
   </div>
-  <div id="shopItems" style="max-width:420px;margin:0 auto;"></div>
-  <div style="max-width:420px;margin:22px auto 6px;font-family:Georgia,serif;font-size:.8rem;color:#c9a227;text-align:center;">БОНУСЫ ЗА ПОДПИСКУ (+100🪙)</div>
-  <div id="subItems" style="max-width:420px;margin:0 auto;"></div>
-  <div style="max-width:420px;margin:14px auto 0;">
-    <button onclick="claimDaily()" style="width:100%;background:linear-gradient(135deg,#c9a227,#7fa05a);color:#000;border:none;border-radius:10px;padding:14px;font-size:.75rem;font-weight:bold;cursor:pointer;font-family:inherit;margin-bottom:10px;">ЕЖЕДНЕВНЫЙ БОНУС (+5)</button>
-    <button id="adBtn" onclick="watchAd()" style="width:100%;max-width:420px;margin:14px auto 0;display:none;background:#1a1a2e;border:1px solid #d9b44a;color:#d9b44a;border-radius:10px;padding:14px;font-size:.75rem;cursor:pointer;font-family:inherit;">📺 СМОТРЕТЬ РЕКЛАМУ<br><span style="font-size:.9rem;">+50 🪙</span></button>
+  <div class="shop-wrap">
+    <div class="sec-title">Предметы</div>
+    <div id="shopItems" class="shop-list"></div>
+    <div class="sec-title" style="margin-top:18px;">Бонусы за подписку · +100 монет</div>
+    <div id="subItems" class="shop-list"></div>
+    <button class="cta" onclick="claimDaily()" style="margin-top:18px;font-size:.95rem;letter-spacing:1px;">Ежедневный бонус · +5</button>
+    <button class="ad-btn" id="adBtn" onclick="watchAd()" style="display:none;">📺 Смотреть рекламу · +50 монет</button>
   </div>
 </div>
 
-<!-- LEADERBOARD SCREEN -->
 <div class="screen hidden" id="sLB" style="overflow-y:auto;-webkit-overflow-scrolling:touch;justify-content:flex-start;align-items:stretch;padding:20px;padding-bottom:40px;">
   <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
     <button onclick="showS('main-menu')" style="background:none;border:none;color:#7d7264;font-size:1rem;cursor:pointer;">←</button>
@@ -484,25 +484,25 @@
   </div>
   <div class="mm-sections wide">
     <div class="menu-section">
-      <div class="sec-title">Основные</div>
+      <div class="sec-title">0–11 класс · для всех</div>
       <div class="sec-grid">
         <button class="menu-card" onclick="showS('vl-menu')"><span class="ico">👑</span><span>Властелины времени</span><small>викторина · сектора сложности</small></button>
-        <button class="menu-card" onclick="showS('intro-screen')"><span class="ico">⏱</span><span>Покоритель времени</span><small>углы стрелок · сложные задачи</small></button>
+        <button class="menu-card" onclick="window.location.href='chronokeepers.html'"><span class="ico">⏳</span><span>Хранители времени</span><small>мультиплеер · карты времени</small></button>
       </div>
     </div>
     <div class="menu-section">
-      <div class="sec-title">Экзамен и ЕНТ</div>
+      <div class="sec-title">5–11 класс · средняя сложность</div>
+      <div class="sec-grid">
+        <button class="menu-card" onclick="window.location.href='minigames.html'"><span class="ico">⚡</span><span>10 мини-игр</span><small>по возрастанию сложности</small></button>
+        <button class="menu-card" onclick="showS('intro-screen')"><span class="ico">⏱</span><span>Повелитель времени</span><small>углы стрелок · сложные задачи</small></button>
+      </div>
+    </div>
+    <div class="menu-section">
+      <div class="sec-title">9–11 класс · ЕНТ, высокая сложность</div>
       <div class="sec-grid">
         <button class="menu-card" onclick="entMenu()"><span class="ico">⏰</span><span>Экзамен Хроноса</span><small>задания ЕНТ · бесконечная башня</small></button>
         <button class="menu-card" onclick="mazeMenu()"><span class="ico">🗺</span><span>Лабиринт ЕНТ</span><small>тьма · выбор хода · боты</small></button>
         <button class="menu-card" onclick="wofMenu()"><span class="ico">🎡</span><span>Поле Хроноса</span><small>угадай термин · боты-соперники</small></button>
-      </div>
-    </div>
-    <div class="menu-section">
-      <div class="sec-title">Соперники и мини-игры</div>
-      <div class="sec-grid">
-        <button class="menu-card" onclick="window.location.href='chronokeepers.html'"><span class="ico">⏳</span><span>Хранители времени</span><small>мультиплеер · карты времени</small></button>
-        <button class="menu-card" onclick="window.location.href='minigames.html'"><span class="ico">⚡</span><span>10 мини-игр</span><small>5-6 → 10-11 класс</small></button>
       </div>
     </div>
     <button class="btn back-btn" onclick="showS('main-menu')">← НАЗАД</button>
@@ -2475,7 +2475,7 @@ function skipAuth(){localStorage.setItem('game_email','guest');updAccBtn();showS
 setInterval(function(){try{localStorage.setItem('cag_playtime',(parseInt(localStorage.getItem('cag_playtime')||'0')+10));}catch(e){}},10000);
 function fmtPlaytime(sec){var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ч ':'')+m+' мин';}
 function updAccBtn(){
-  var b=document.getElementById('acc-btn');if(!b)return;
+  return; // кнопка профиля убрана: профиль открывается из меню
   var on=isAuthorized()&&getEmail()!=='guest';
   b.style.display=on?'':'none';
   if(on){var u=getUser();var nm=(u&&(u.full_name||u.email))||getEmail();var n=document.getElementById('acc-name');if(n)n.textContent=nm;}
@@ -2535,14 +2535,7 @@ function hkExitBtnsInit(){
   });
 }
 hkExitBtnsInit();
-function accBtnWatchdog(){
-  var b=document.getElementById('acc-btn');
-  if(!b){
-    document.body.insertAdjacentHTML('beforeend','<button id="acc-btn" onclick="openProfile()" style="display:none;position:fixed;top:10px;right:10px;z-index:150;background:rgba(13,26,46,.9);border:1px solid rgba(0,245,255,.5);border-radius:20px;padding:6px 12px;color:#7fb2c9;font-family:Georgia,serif;font-size:.6rem;cursor:pointer;max-width:45vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">\u{1F464} <span id="acc-name">Игрок</span></button>');
-  }
-  updAccBtn();
-}
-setInterval(accBtnWatchdog, 3000);
+
 function accLogout(){
   try{localStorage.removeItem('game_email');localStorage.removeItem('game_user');}catch(e){}
   closeProfile();updAccBtn();showS('sAuth');
@@ -2642,7 +2635,10 @@ const SUB_LINKS=[
 function renderSubs(){
   document.getElementById('subItems').innerHTML=SUB_LINKS.map(function(sl){
     var done=SAVE.subs[sl.id];
-    return '<div style="display:flex;gap:10px;align-items:center;background:#1a1a2e;border:1px solid #333;border-radius:10px;padding:14px;margin-bottom:10px;"><div style="flex:1;font-size:.75rem;color:#fff;">'+sl.name+'<div style="font-size:.55rem;color:#7d7264;">'+(done?'✅ бонус получен':'подпишись и получи 100 монет')+'</div></div>'+(done?'<div style="font-size:.7rem;color:#c9a227;">✅</div>':'<button onclick="claimSub(\''+sl.id+'\')" style="background:#c9a227;color:#000;border:none;border-radius:8px;padding:8px 14px;font-size:.7rem;font-weight:bold;cursor:pointer;">+100🪙</button>')+'</div>';
+    return '<div class="shop-item'+(done?' done':'')+'"><div class="si-ico">'+(done?'✅':'📣')+'</div>'
+      +'<div class="si-body"><div class="si-name">'+sl.name+'</div>'
+      +'<div class="si-meta">'+(done?'бонус получен':'перейди и вернись за наградой')+'</div></div>'
+      +'<button class="si-buy" onclick="claimSub(\''+sl.id+'\')">'+(done?'+100 ✓':'+100 🪙')+'</button></div>';
   }).join('');
 }
 function claimSub(id){
@@ -2667,7 +2663,12 @@ function showShop(){
     {id:'showans',name:'🎯 Показать ответ',cost:20,own:SAVE.items.ans},
     {id:'shield',name:'🛡 Щит (спасает жизнь)',cost:30,own:SAVE.items.shield}
   ];
-  document.getElementById('shopItems').innerHTML=inv.map(function(it){return '<div style="display:flex;gap:10px;align-items:center;background:#1a1a2e;border:1px solid #333;border-radius:10px;padding:14px;margin-bottom:10px;"><div style="flex:1;font-size:.75rem;color:#fff;">'+it.name+'<div style="font-size:.55rem;color:#7d7264;">куплено: '+it.own+'</div></div><button onclick="buyItem(\''+it.id+'\','+it.cost+')" style="background:#6f93a8;color:#000;border:none;border-radius:8px;padding:8px 14px;font-size:.7rem;font-weight:bold;cursor:pointer;">'+it.cost+'🪙</button></div>';}).join('');
+  document.getElementById('shopItems').innerHTML=inv.map(function(it){
+    return '<div class="shop-item"><div class="si-ico">'+it.name.split(' ')[0]+'</div>'
+      +'<div class="si-body"><div class="si-name">'+it.name.replace(it.name.split(' ')[0]+' ','')+'</div>'
+      +'<div class="si-meta">в инвентаре: '+it.own+'</div></div>'
+      +'<button class="si-buy" onclick="buyItem(\''+it.id+'\','+it.cost+')">'+it.cost+' 🪙</button></div>';
+  }).join('');
   renderSubs();
 }
 function getCoins(){return SAVE.coins;}
@@ -2717,51 +2718,25 @@ function buyItem(id,cost){
 async function fetchPlayersCount(){try{var r=await fetch(SUPABASE_URL+'/rest/v1/users?select=id',{method:'HEAD',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Prefer':'count=exact'}});var cr=r.headers.get('content-range');if(cr){var n=parseInt(cr.split('/')[1]);if(!isNaN(n))return n;}}catch(e){}return null;}
 function lbCountHtml(n){return '';}
 
-async function showLeaderboard(){showS('sLB');var l=document.getElementById('lbList');l.innerHTML='<div style="text-align:center;color:#7d7264;padding:20px;">Загрузка...</div>';try{var pr=fetchPlayersCount();var r=await fetch(SUPABASE_URL+'/rest/v1/leaderboard?order=score.desc&limit=20',{headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY}}).then(r=>r.json());if(r&&r.length>0){var rows=r.map(function(p,i){var m=i===0?'1':i===1?'2':i===2?'3':(i+1);return '<div style="display:flex;align-items:center;gap:10px;background:#1a1a2e;border:1px solid #333;border-radius:10px;padding:12px;margin-bottom:8px;"><div style="width:30px;text-align:center;">'+m+'</div><div style="flex:1;"><div style="font-size:.75rem;color:#fff;">'+(p.display_name||p.full_name||'Игрок')+'</div><div style="font-size:.55rem;color:#7d7264;">'+(p.total_gears||0)+' / '+(p.total_wins||0)+'</div></div><div style="color:#d9b44a;">'+(p.score||0)+'</div></div>';}).join('');var tc=await pr;l.innerHTML=lbCountHtml(tc)+rows;}else{var tc2=await pr;l.innerHTML=lbCountHtml(tc2)+'<div style="text-align:center;color:#7d7264;padding:20px;">Пока нет игроков</div>';}}catch(e){l.innerHTML='<div style="text-align:center;color:#7d7264;padding:20px;">Ошибка</div>';}}
-
-
-
-// ═══ МАТЧМЕЙКИНГ ЧЕРЕЗ SUPABASE ═══
-async function startMatchmaking(){
-  if(!isAuthorized() || getEmail()==='guest'){
-    alert('Войдите чтобы играть онлайн');
-    showS('sAuth');
-    return;
-  }
-  var email = getEmail();
-  var name = (getUser() && getUser().full_name) || email.split('@')[0];
-  
-  // Show matchmaking UI
-  document.getElementById('hk-menu-buttons').style.display = 'none';
-  document.getElementById('hk-matchmaking').style.display = 'flex';
-  document.getElementById('hk-mm-status').textContent = 'Поиск соперника...';
-  document.getElementById('hk-mm-spinner').style.display = 'block';
-  
-  try {
-    var r = await fetch(SUPABASE_URL+'/rest/v1/rpc/join_matchmaking',{
-      method:'POST',
-      headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},
-      body:JSON.stringify({p_email:email,p_name:name})
-    }).then(r=>r.json());
-    
-    if(r.ok && r.status === 'matched'){
-      // Matched immediately
-      startOnlineGame(r);
-    } else if(r.ok && r.status === 'waiting'){
-      // Wait for opponent
-      document.getElementById('hk-mm-status').textContent = 'Ожидание соперника...';
-      hkMatchPoll = setInterval(pollMatchmaking, 2000);
-    } else if(r.ok && r.status === 'already_waiting'){
-      document.getElementById('hk-mm-status').textContent = 'Ожидание соперника...';
-      hkMatchPoll = setInterval(pollMatchmaking, 2000);
-    } else {
-      document.getElementById('hk-mm-status').textContent = 'Ошибка. Попробуйте снова.';
-      document.getElementById('hk-mm-spinner').style.display = 'none';
-    }
-  } catch(e) {
-    document.getElementById('hk-mm-status').textContent = 'Ошибка сети';
-    document.getElementById('hk-mm-spinner').style.display = 'none';
-  }
+async function showLeaderboard(){
+  showS('sLB');
+  var l=document.getElementById('lbList');
+  l.innerHTML='<div class="lb-empty">Загрузка…</div>';
+  try{
+    var r=await fetch(SUPABASE_URL+'/rest/v1/leaderboard?order=score.desc&limit=20',{headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY}}).then(function(r){return r.json();});
+    if(!r||!r.length){l.innerHTML='<div class="lb-empty">Пока нет игроков — стань первым</div>';return;}
+    l.innerHTML=r.map(function(p,i){
+      var name=p.display_name||p.full_name||'Игрок';
+      var top=i<3?' top':'';
+      var medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1);
+      return '<div class="lb-row'+top+'">'
+        +'<div class="lb-rank">'+medal+'</div>'
+        +'<div class="lb-who"><div class="lb-name">'+name+'</div>'
+        +'<div class="lb-meta">'+(p.total_gears||0)+' шестерён · '+(p.total_wins||0)+' побед</div></div>'
+        +'<div class="lb-score">'+(p.score||0)+'</div>'
+        +'</div>';
+    }).join('');
+  }catch(e){ l.innerHTML='<div class="lb-empty">Не удалось загрузить таблицу</div>'; }
 }
 
 async function pollMatchmaking(){
@@ -2947,7 +2922,7 @@ function hkBotMove(){
 </script>
 <!-- vlastelini-overlay удалён: теперь используются screen-ы -->
 
-<button id="acc-btn" onclick="openProfile()" style="display:none;position:fixed;top:10px;right:10px;z-index:150;background:rgba(13,26,46,.9);border:1px solid rgba(0,245,255,.5);border-radius:20px;padding:6px 12px;color:#7fb2c9;font-family:Georgia,serif;font-size:.6rem;cursor:pointer;max-width:45vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">👤 <span id="acc-name">Игрок</span></button>
+
 <div id="profile-modal" onclick="if(event.target===this)closeProfile()" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(8,6,5,.82);backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:16px;">
   <div class="profile-card">
     <button class="pf-close" onclick="closeProfile()" aria-label="Закрыть">✕</button>
