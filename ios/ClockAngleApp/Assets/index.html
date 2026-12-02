@@ -368,98 +368,7 @@
 
 </style>
 
-<style id="theme-solid">
-/* ═══ СОЛИДНАЯ ТЕМА: тёплые поверхности, латунь, слоновая кость ═══ */
-:root{
-  --g:#c9a227; --dg:#8a7222; --bg:#14110f; --panel:#1f1a16; --border:#3d332c;
-  --ink:#f2e9dc; --ink2:#b6a898; --brass:#d9b44a; --sage:#8fae5e; --red:#b4463c;
-  --panel-hi:#241e1a; --shadow:0 10px 30px rgba(0,0,0,.45);
-}
-html,body{
-  background:radial-gradient(120% 90% at 50% -10%, #241d17 0%, #16120f 55%, #0c0a08 100%) fixed;
-  color:var(--ink);
-  font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  letter-spacing:.2px;
-}
-#mc{display:none!important;}
-body::after{
-  background:none!important;
-  box-shadow:inset 0 0 200px rgba(0,0,0,.55);
-}
-.screen{overflow-y:auto;}
-
-/* панели */
-.hbox,.qbox,.popup,.gmenu-box,.card,.lb-card,.mz-card{
-  background:linear-gradient(180deg,var(--panel-hi),#1a1512)!important;
-  border:1px solid var(--border)!important;
-  border-radius:14px!important;
-  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.045)!important;
-}
-.hud{gap:10px!important;}
-.hbox{padding:10px 6px!important;}
-.hbox .lb{color:var(--ink2)!important;font-size:.56rem!important;letter-spacing:1.4px!important;}
-.hbox .vl{color:var(--ink)!important;font-size:.95rem!important;text-shadow:none!important;font-weight:700;}
-
-.qbox{padding:20px 18px!important;}
-.qlb{color:var(--brass)!important;font-size:.62rem!important;letter-spacing:2px!important;}
-.qtx{color:var(--ink)!important;font-size:1.06rem!important;line-height:1.55!important;text-shadow:none!important;font-weight:600;}
-.q-hint{color:var(--ink2)!important;}
-
-/* кнопки */
-.btn{
-  background:linear-gradient(180deg,#2b2420,#1e1915)!important;
-  border:1px solid #4a3f36!important;border-radius:14px!important;
-  color:var(--ink)!important;font-weight:600!important;text-shadow:none!important;
-  box-shadow:0 6px 18px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06)!important;
-  transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
-  padding:14px 18px!important;
-}
-.btn:active{transform:translateY(1px);background:#191512!important;}
-.btn-gold{
-  border-color:var(--brass)!important;color:var(--brass)!important;
-  background:linear-gradient(180deg,#3a2f1e,#2a2116)!important;
-}
-.btn-gold:active{background:#241c11!important;}
-.btn.dis{opacity:.4!important;}
-
-/* варианты ответа — тактильные плитки */
-.choice-btn{
-  background:linear-gradient(180deg,#2b2420,#201a16)!important;
-  border:1px solid #4a3f36!important;border-radius:14px!important;
-  color:var(--ink)!important;font-size:.98rem!important;min-height:52px!important;
-  box-shadow:0 5px 14px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.05)!important;
-  text-shadow:none!important;transition:transform .1s ease, border-color .15s ease, background .15s ease;
-}
-.choice-btn:active{transform:scale(.985);}
-.choice-btn.selected{
-  border-color:var(--brass)!important;
-  background:linear-gradient(180deg,#3d3120,#2b2217)!important;
-  color:var(--brass)!important;box-shadow:0 0 0 1px rgba(217,180,74,.35), 0 6px 18px rgba(0,0,0,.4)!important;
-}
-.choice-btn.correct{
-  border-color:var(--sage)!important;background:linear-gradient(180deg,#2f3d24,#26301c)!important;
-  color:#e8f0d8!important;box-shadow:0 0 0 1px rgba(143,174,94,.4)!important;
-}
-.choice-btn.wrong{
-  border-color:var(--red)!important;background:linear-gradient(180deg,#3a2320,#2a1a18)!important;
-  color:#f0d3cf!important;box-shadow:0 0 0 1px rgba(180,70,60,.4)!important;
-}
-.choice-btn.missed{border-color:#8a7222!important;background:rgba(201,162,39,.1)!important;color:var(--brass)!important;}
-
-/* заголовки */
-.gmenu-title,.rtitle,.intro-title,.win-title{
-  text-shadow:none!important;color:var(--ink)!important;letter-spacing:1px!important;
-  font-family:Georgia,serif!important;
-}
-.gmenu-sub,.intro-badge{color:var(--ink2)!important;letter-spacing:2.5px!important;}
-.fb{color:var(--ink2)!important;text-shadow:none!important;}
-.hbtn,.mbtn{
-  background:linear-gradient(180deg,#2b2420,#1e1915)!important;border:1px solid #4a3f36!important;
-  border-radius:12px!important;color:var(--ink)!important;text-shadow:none!important;
-  box-shadow:0 4px 12px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.05)!important;
-}
-.hops-label{color:var(--ink2)!important;letter-spacing:2px!important;}
-</style>
+<link rel="stylesheet" href="theme-solid.css">
 
 </head>
 <body>
@@ -544,7 +453,6 @@ body::after{
     <div class="msub">МУЛЬТИВСЕЛЕННАЯ УГЛОВ</div>
   </div>
   <div class="mm-left">
-    <img src="numbra_keeper.png" alt="Numbra">
     <div class="mm-coins" id="menu-coins">💰 0 монет</div>
     <button class="cta" onclick="showS('game-menu')">ИГРАТЬ</button>
   </div>
@@ -2575,18 +2483,14 @@ function updAccBtn(){
 function closeProfile(){var m=document.getElementById('profile-modal');if(m)m.style.display='none';}
 function prRow(l,v){return '<div style="background:#101d33;border:1px solid #223;border-radius:8px;padding:8px;display:flex;justify-content:space-between;font-size:.65rem;"><span style="color:#7d7264;">'+l+'</span><span style="color:#d9b44a;">'+v+'</span></div>';}
 function prStatsHtml(sc,gears,wins,sec,achDone,achAll){
-  return '<div style="display:flex;flex-direction:column;gap:6px;">'
-    +prRow('\u{1F4B0} Монеты',SAVE.coins)
-    +prRow('\u2699 Шестерни',gears)
-    +prRow('\u{1F3C5} Победы',wins)
-    +prRow('\u2B50 Очки',sc)
-    +prRow('\u23F1 В игре',fmtPlaytime(sec))
-    +prRow('\u{1F3C6} Достижения',achDone+' / '+achAll)
-    +'</div>';
+  var rows=[['\u{1F4B0}',SAVE.coins,'Монеты'],['\u2699',gears,'Шестерни'],['\u{1F3C6}',wins,'Победы'],
+            ['\u2B50',sc,'Очки'],['\u23F1',fmtPlaytime(sec),'В игре'],['\u{1F3C5}',achDone+' / '+achAll,'Достижения']];
+  return rows.map(function(r){return '<div class="pf-stat"><div class="pf-stat-ico">'+r[0]+'</div><div class="pf-stat-val">'+r[1]+'</div><div class="pf-stat-lb">'+r[2]+'</div></div>';}).join('');
 }
 async function openProfile(){
   var u=getUser()||{},em=getEmail();
   document.getElementById('pr-name').textContent=u.full_name||em;
+  var _av=document.getElementById('pr-avatar');if(_av)_av.textContent=String(u.full_name||em||'N').trim().charAt(0).toUpperCase();
   document.getElementById('pr-email').textContent='📧 '+em;
   document.getElementById('pr-rank').textContent=u.current_rank?('\u{1F396} '+u.current_rank):'';
   var sec=parseInt(localStorage.getItem('cag_playtime')||'0')||0;
@@ -3044,18 +2948,24 @@ function hkBotMove(){
 <!-- vlastelini-overlay удалён: теперь используются screen-ы -->
 
 <button id="acc-btn" onclick="openProfile()" style="display:none;position:fixed;top:10px;right:10px;z-index:150;background:rgba(13,26,46,.9);border:1px solid rgba(0,245,255,.5);border-radius:20px;padding:6px 12px;color:#7fb2c9;font-family:Georgia,serif;font-size:.6rem;cursor:pointer;max-width:45vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">👤 <span id="acc-name">Игрок</span></button>
-<div id="profile-modal" onclick="if(event.target===this)closeProfile()" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.78);align-items:center;justify-content:center;padding:16px;">
-  <div style="background:#241e1a;border:1px solid rgba(0,245,255,.4);border-radius:14px;padding:18px;max-width:340px;width:100%;max-height:85vh;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:Georgia,serif;color:#cde;">
-    <div style="text-align:center;color:#6f93a8;letter-spacing:3px;font-size:.8rem;">// ПРОФИЛЬ //</div>
-    <div id="pr-name" style="text-align:center;color:#fff;font-size:1rem;margin:8px 0 2px;"></div>
-    <div id="pr-email" style="text-align:center;color:#9ab;font-size:.7rem;margin-bottom:8px;word-break:break-all;">📧 </div>
-    <div id="pr-rank" style="text-align:center;color:#d9b44a;font-size:.6rem;margin-bottom:12px;"></div>
-    <div id="pr-stats"></div>
-    <div style="margin:12px 0 6px;color:#6f93a8;font-size:.6rem;letter-spacing:2px;">ДОСТИЖЕНИЯ <span id="pr-achcnt" style="color:#d9b44a;"></span></div>
-    <div id="pr-ach" style="font-size:1.15rem;line-height:1.7;text-align:center;letter-spacing:2px;"></div>
-    <div style="display:flex;gap:8px;margin-top:14px;">
-      <button onclick="accLogout()" style="flex:1;background:rgba(255,80,80,.15);border:1px solid rgba(255,80,80,.6);border-radius:8px;padding:9px;color:#ff6b6b;font-size:.6rem;cursor:pointer;font-family:inherit;">ВЫЙТИ ИЗ АККАУНТА</button>
-      <button onclick="closeProfile()" style="flex:1;background:rgba(0,245,255,.1);border:1px solid rgba(0,245,255,.5);border-radius:8px;padding:9px;color:#7fb2c9;font-size:.6rem;cursor:pointer;font-family:inherit;">ЗАКРЫТЬ</button>
+<div id="profile-modal" onclick="if(event.target===this)closeProfile()" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(8,6,5,.82);backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:16px;">
+  <div class="profile-card">
+    <button class="pf-close" onclick="closeProfile()" aria-label="Закрыть">✕</button>
+    <div class="pf-head">
+      <div class="pf-avatar" id="pr-avatar">N</div>
+      <div class="pf-id">
+        <div class="pf-name" id="pr-name">Игрок</div>
+        <div class="pf-email" id="pr-email">📧 </div>
+        <div class="pf-rank" id="pr-rank"></div>
+      </div>
+    </div>
+    <div class="pf-sec">Статистика</div>
+    <div class="pf-stats" id="pr-stats"></div>
+    <div class="pf-sec">Достижения <span id="pr-achcnt" class="pf-cnt"></span></div>
+    <div class="pf-ach" id="pr-ach"></div>
+    <div class="pf-actions">
+      <button class="pf-btn danger" onclick="accLogout()">Выйти из аккаунта</button>
+      <button class="pf-btn" onclick="closeProfile()">Закрыть</button>
     </div>
   </div>
 </div>
