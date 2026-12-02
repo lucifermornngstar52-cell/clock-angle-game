@@ -295,6 +295,77 @@
   #wof-saybtn{grid-column:1/-1;grid-row:5;}
 }
 
+
+/* ═══ МЕНЮ: РАЗДЕЛЫ И КАРТОЧКИ ═══ */
+#main-menu,#game-menu{justify-content:flex-start;padding:22px 18px 30px;gap:0;}
+.mm-head{text-align:center;margin:0 auto 14px;width:100%;}
+.mm-head .mtitle{font-family:Georgia,'Times New Roman',serif;font-size:2rem;letter-spacing:6px;color:#f2e9dc;margin:0;line-height:1.1;}
+.mm-head .msub{font-size:.58rem;letter-spacing:3.5px;color:#8a7222;margin-top:6px;}
+.mm-left{display:flex;flex-direction:column;align-items:center;gap:12px;margin:0 auto 20px;width:100%;max-width:420px;}
+.mm-left img{width:104px;height:auto;filter:drop-shadow(0 12px 22px rgba(0,0,0,.55));}
+.mm-coins{background:linear-gradient(180deg,#2b2420,#1e1915);border:1px solid #4a3f36;border-radius:999px;padding:8px 18px;
+  color:#d9b44a;font-weight:700;font-size:.8rem;letter-spacing:.4px;box-shadow:0 6px 16px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);}
+.cta{display:block;width:100%;padding:18px 22px;font-size:1.1rem;font-weight:800;letter-spacing:2px;cursor:pointer;
+  background:linear-gradient(180deg,#e0bd5c,#a3843a);color:#1b1408;border:1px solid #e8cb7c;border-radius:16px;
+  box-shadow:0 14px 28px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .1s ease, box-shadow .1s ease;font-family:inherit;}
+.cta:active{transform:translateY(2px);box-shadow:0 6px 14px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.3);}
+.mm-sections{width:100%;max-width:560px;margin:0 auto;}
+.menu-section{margin-bottom:18px;}
+.sec-title{font-size:.58rem;letter-spacing:2.6px;color:#8a7222;text-transform:uppercase;margin:0 2px 9px;}
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.menu-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:13px 15px;text-align:left;cursor:pointer;
+  background:linear-gradient(180deg,#2b2420,#1e1915);border:1px solid #4a3f36;border-radius:14px;color:#f2e9dc;
+  box-shadow:0 6px 16px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.05);
+  font-family:inherit;font-size:.92rem;font-weight:600;letter-spacing:.2px;
+  transition:transform .1s ease, border-color .15s ease;}
+.menu-card:active{transform:scale(.985);border-color:#d9b44a;}
+.menu-card .ico{font-size:1.1rem;line-height:1.2;margin-bottom:2px;}
+.menu-card small{font-size:.6rem;color:#b6a898;font-weight:400;}
+.back-btn{margin:6px auto 0;display:block;max-width:220px;}
+
+/* ПК и альбомная: две колонки, разделы справа */
+@media (min-width:820px) and (orientation:landscape){
+  #main-menu{display:grid!important;grid-template-columns:minmax(280px,.85fr) minmax(380px,1.15fr);
+    grid-template-areas:"head head" "left sections";gap:16px 44px;align-content:center;
+    max-width:1000px;margin:0 auto;padding:28px 34px;overflow:hidden;}
+  #main-menu .mm-head{grid-area:head;margin-bottom:6px;}
+  #main-menu .mm-left{grid-area:left;margin:0;align-self:center;max-width:none;}
+  #main-menu .mm-sections{grid-area:sections;max-width:none;align-self:center;margin:0;}
+  #game-menu{display:grid!important;grid-template-columns:1fr 1fr;gap:16px 34px;align-content:center;
+    max-width:1000px;margin:0 auto;padding:26px 34px;overflow-y:auto;}
+  #game-menu .mm-head{grid-column:1/-1;margin-bottom:0;}
+  #game-menu .mm-sections.wide{grid-column:1/-1;max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:16px 34px;align-items:start;}
+  #game-menu .mm-sections.wide .menu-section:nth-child(3){grid-column:1/-1;}
+  #game-menu .back-btn{grid-column:1/-1;justify-self:center;}
+}
+
+
+@media (orientation:landscape) and (max-height:520px){
+  #main-menu,#game-menu{padding:10px 16px;}
+  .mm-head{margin-bottom:6px;}
+  .mm-head .mtitle{font-size:1.3rem;letter-spacing:4px;}
+  .mm-head .msub{font-size:.5rem;margin-top:2px;}
+  .mm-left{gap:6px;margin-bottom:8px;}
+  .mm-left img{width:64px;}
+  .cta{padding:11px 16px;font-size:.9rem;letter-spacing:1.2px;}
+  .menu-section{margin-bottom:8px;}
+  .sec-title{font-size:.5rem;margin-bottom:5px;}
+  .sec-grid{gap:6px;}
+  .menu-card{padding:8px 11px;font-size:.8rem;border-radius:11px;}
+  .menu-card small{font-size:.52rem;}
+  .menu-card .ico{font-size:.9rem;}
+  .back-btn{padding:8px 14px!important;font-size:.7rem!important;}
+}
+
+
+@media (orientation:landscape) and (max-height:520px){
+  #game-menu{display:block!important;padding:10px 16px;overflow-y:auto;}
+  #game-menu .mm-sections.wide{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:10px 14px!important;}
+  #game-menu .mm-sections.wide .menu-section:nth-child(3){grid-column:auto!important;}
+  #game-menu .mm-sections.wide .sec-grid{grid-template-columns:1fr!important;}
+}
+
 </style>
 
 <style id="theme-solid">
@@ -468,42 +539,69 @@ body::after{
 
 <!-- ══ ГЛАВНОЕ МЕНЮ ══ -->
 <div class="screen hidden" id="main-menu">
-  <div class="mtitle">NUMBRA</div>
-  <div class="msub">// МУЛЬТИВСЕЛЕННАЯ УГЛОВ //</div>
-    <img src="numbra_keeper.png" style="width:42%;max-width:160px;margin:10px auto;display:block;filter:drop-shadow(0 0 14px rgba(0,245,255,.55));">
-  <div class="menu-coins" id="menu-coins">💰 0 монет</div>
-  <button class="btn" onclick="showS('game-menu')">[ 🎮 ИГРАТЬ ]</button>
-  <button class="btn" onclick="openAch()">[ 🏆 ДОСТИЖЕНИЯ ]</button>
-  <button class="btn" onclick="openSound()">[ 🔊 НАСТРОЙКИ ЗВУКА ]</button>
-  <div style="display:flex;justify-content:space-between;gap:8px;margin-top:8px;width:100%;">
-    <button class="btn" onclick="showTournament()" style="flex:1;font-size:.7rem;padding:10px;">Турнир</button>
-    <button class="btn" onclick="showShop()" style="flex:1;font-size:.7rem;padding:10px;">Магазин</button>
+  <div class="mm-head">
+    <div class="mtitle">NUMBRA</div>
+    <div class="msub">МУЛЬТИВСЕЛЕННАЯ УГЛОВ</div>
   </div>
-  <button class="btn" onclick="showLeaderboard()" style="margin-top:8px;font-size:.7rem;">Таблица лидеров</button>
-  <button class="btn" onclick="showTournament()" style="margin-top:8px;font-size:.7rem;border:1px solid #d9b44a;color:#d9b44a;">🏆 ТУРНИР: 150 очков = 1000 🪙</button>
+  <div class="mm-left">
+    <img src="numbra_keeper.png" alt="Numbra">
+    <div class="mm-coins" id="menu-coins">💰 0 монет</div>
+    <button class="cta" onclick="showS('game-menu')">ИГРАТЬ</button>
+  </div>
+  <div class="mm-sections">
+    <div class="menu-section">
+      <div class="sec-title">Разделы</div>
+      <div class="sec-grid">
+        <button class="menu-card" onclick="showTournament()"><span class="ico">🏆</span><span>Турнир</span><small>150 очков = 1000 монет</small></button>
+        <button class="menu-card" onclick="showShop()"><span class="ico">🛒</span><span>Магазин</span><small>подсказки, ответы, щиты</small></button>
+        <button class="menu-card" onclick="showLeaderboard()"><span class="ico">📊</span><span>Лидеры</span><small>лучшие игроки</small></button>
+        <button class="menu-card" onclick="openAch()"><span class="ico">🏅</span><span>Достижения</span><small>твой прогресс</small></button>
+      </div>
+    </div>
+    <div class="menu-section">
+      <div class="sec-title">Настройки</div>
+      <div class="sec-grid">
+        <button class="menu-card" onclick="openSound()"><span class="ico">🔊</span><span>Звук</span><small>музыка и эффекты</small></button>
+        <button class="menu-card" onclick="openProfile()"><span class="ico">👤</span><span>Профиль</span><small>аккаунт и статистика</small></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ МЕНЮ ИГРЫ ══ -->
+<div class="screen hidden" id="game-menu">
+  <div class="mm-head">
+    <div class="mtitle">ВЫБОР ИГРЫ</div>
+    <div class="msub">РЕЖИМЫ NUMBRA</div>
+  </div>
+  <div class="mm-sections wide">
+    <div class="menu-section">
+      <div class="sec-title">Основные</div>
+      <div class="sec-grid">
+        <button class="menu-card" onclick="showS('vl-menu')"><span class="ico">👑</span><span>Властелины времени</span><small>викторина · сектора сложности</small></button>
+        <button class="menu-card" onclick="showS('intro-screen')"><span class="ico">⏱</span><span>Покоритель времени</span><small>углы стрелок · сложные задачи</small></button>
+      </div>
+    </div>
+    <div class="menu-section">
+      <div class="sec-title">Экзамен и ЕНТ</div>
+      <div class="sec-grid">
+        <button class="menu-card" onclick="entMenu()"><span class="ico">⏰</span><span>Экзамен Хроноса</span><small>задания ЕНТ · бесконечная башня</small></button>
+        <button class="menu-card" onclick="mazeMenu()"><span class="ico">🗺</span><span>Лабиринт ЕНТ</span><small>тьма · выбор хода · боты</small></button>
+        <button class="menu-card" onclick="wofMenu()"><span class="ico">🎡</span><span>Поле Хроноса</span><small>угадай термин · боты-соперники</small></button>
+      </div>
+    </div>
+    <div class="menu-section">
+      <div class="sec-title">Соперники и мини-игры</div>
+      <div class="sec-grid">
+        <button class="menu-card" onclick="window.location.href='chronokeepers.html'"><span class="ico">⏳</span><span>Хранители времени</span><small>мультиплеер · карты времени</small></button>
+        <button class="menu-card" onclick="window.location.href='minigames.html'"><span class="ico">⚡</span><span>10 мини-игр</span><small>5-6 → 10-11 класс</small></button>
+      </div>
+    </div>
+    <button class="btn back-btn" onclick="showS('main-menu')">← НАЗАД</button>
+  </div>
 </div>
 
 <!-- ══ МЕНЮ ИГРЫ — РАЗДЕЛЕНИЕ ПО КЛАССАМ ══ -->
-<div class="screen hidden" id="game-menu" style="overflow-y:auto;padding-bottom:20px;">
-  <div class="gmenu-title">🎮 ВЫБОР ИГРЫ</div>
-  <div class="gmenu-sub">// ВЫБЕРИ ПО КЛАССУ //</div>
-
-  <div class="other-label" style="color:#c9a227;">── 0–11 КЛАСС ──</div>
-  <button class="btn btn-gold" onclick="showS('vl-menu')" style="border-color:#d9b44a;color:#d9b44a;">[ 👑 ВЛАСТЕЛИНЫ ВРЕМЕНИ ]<br><span style="font-size:.5rem;opacity:.7;">ВИКТОРИНА · СЕКТОРА СЛОЖНОСТИ</span></button>
-  <button class="btn btn-gold" onclick="window.location.href='chronokeepers.html'" style="border-color:#8d7fb8;color:#8d7fb8b3;">[ ⏳ ХРАНИТЕЛИ ВРЕМЕНИ ]<br><span style="font-size:.5rem;opacity:.7;">МУЛЬТИПЛЕЕР · КАРТЫ ВРЕМЕНИ</span></button>
-
-  <div class="other-label" style="color:#ff00aa;margin-top:14px;">── 5–11 КЛАСС ──</div>
-  <button class="btn" style="border-color:#ff00aa;color:#ff00aa;" onclick="window.location.href='minigames.html'">[ ⚡ 10 МИНИ-ИГР ]<br><span style="font-size:.5rem;opacity:.7;">5-6 → 10-11 КЛАСС · ПО УВЕЛИЧЕНИЮ</span></button>
-  <button class="btn btn-gold" onclick="showS('intro-screen')" style="border-color:#6f93a8;color:#6f93a8;">[ ⏱ ПОВЕЛИТЕЛЬ ВРЕМЕНИ ]<br><span style="font-size:.5rem;opacity:.7;">УГЛЫ СТРЕЛОК · СЛОЖНЫЕ ЗАДАЧИ</span></button>
-
-  <div class="other-label" style="color:#c07a3e;margin-top:14px;">── 9–11 КЛАСС · ЕНТ ──</div>
-  <button class="btn" style="border-color:#c07a3e;color:#c07a3e;" onclick="entMenu()">[ ⏰ ЭКЗАМЕН ХРОНОСА ]<br><span style="font-size:.5rem;opacity:.7;">ЗАДАНИЯ ЕНТ · БЕСКОНЕЧНАЯ БАШНЯ · РОГАЛИК</span></button>
-  <button class="btn" style="border-color:#8d7fb8;color:#8d7fb8;" onclick="wofMenu()">[ 🎡 ПОЛЕ ХРОНОСА ]<br><span style="font-size:.5rem;opacity:.7;">НАСТОЯЩЕЕ ПОЛЕ ЧУДЕС · БОТЫ-СОПЕРНИКИ · ЕНТ</span></button>
-  <button class="btn" style="border-color:#8fae5e;color:#8fae5e;" onclick="mazeMenu()">[ 🗺 ЛАБИРИНТ ЕНТ ]<br><span style="font-size:.5rem;opacity:.7;">НАСТОЯЩИЙ ЛАБИРИНТ · ВЫБОР ХОДА · БОТЫ-СОПЕРНИКИ</span></button>
-
-  <button class="btn" style="border-color:var(--dg);color:var(--dg);margin-top:14px;" onclick="showS('main-menu')">[ ← НАЗАД ]</button>
-</div>
-
 <!-- ══ ПОЛЕ ХРОНОСА ══ -->
 <div class="screen hidden" id="sPole-menu">
   <div style="font-size:2.4rem;">🎡</div>
